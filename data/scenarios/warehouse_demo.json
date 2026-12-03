@@ -1,0 +1,70 @@
+{
+  "name": "Warehouse demo scenario",
+  "date": "2026-12-02",
+  "zones": [
+    "Main Gate",
+    "Parking Area",
+    "Loading Bay",
+    "Restricted Zone"
+  ],
+  "telemetry_file": "telemetry\\warehouse_demo.json",
+  "frames": [
+    {
+      "file": "demo_frames\\N1_maingate_0000.jpg",
+      "timestamp": "2026-12-02T00:00:00",
+      "camera_zone": "Main Gate",
+      "drone_id": "DRN-01",
+      "source": "zidane.jpg [orig]"
+    },
+    {
+      "file": "demo_frames\\N2_maingate_0002.jpg",
+      "timestamp": "2026-12-02T00:02:00",
+      "camera_zone": "Main Gate",
+      "drone_id": "DRN-01",
+      "source": "zidane.jpg [flip]"
+    },
+    {
+      "file": "demo_frames\\N3_maingate_0004.jpg",
+      "timestamp": "2026-12-02T00:04:00",
+      "camera_zone": "Main Gate",
+      "drone_id": "DRN-01",
+      "source": "zidane.jpg [dark50]"
+    },
+    {
+      "file": "demo_frames\\D1_parkingarea_1400.jpg",
+      "timestamp": "2026-12-02T14:00:00",
+      "camera_zone": "Parking Area",
+      "drone_id": "DRN-01",
+      "source": "bus.jpg [orig]"
+    },
+    {
+      "file": "demo_frames\\D2_loadingbay_1412.jpg",
+      "timestamp": "2026-12-02T14:12:00",
+      "camera_zone": "Loading Bay",
+      "drone_id": "DRN-01",
+      "source": "bus.jpg [flip]"
+    },
+    {
+      "file": "demo_frames\\D3_restrictedzone_1425.jpg",
+      "timestamp": "2026-12-02T14:25:00",
+      "camera_zone": "Restricted Zone",
+      "drone_id": "DRN-01",
+      "source": "zidane.jpg [crop]"
+    },
+    {
+      "file": "demo_frames\\D4_parkingarea_1432.jpg",
+      "timestamp": "2026-12-02T14:32:00",
+      "camera_zone": "Parking Area",
+      "drone_id": "DRN-01",
+      "source": "bus.jpg [dark80]"
+    },
+    {
+      "file": "demo_frames\\D5_maingate_1440.jpg",
+      "timestamp": "2026-12-02T14:40:00",
+      "camera_zone": "Main Gate",
+      "drone_id": "DRN-01",
+      "source": "zidane.jpg [contrast]"
+    }
+  ],
+  "disclaimer": "Images are derived from generic sample photos, not aerial warehouse footage."
+}

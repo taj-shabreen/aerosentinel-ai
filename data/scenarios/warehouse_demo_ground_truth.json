@@ -1,0 +1,74 @@
+{
+  "scenario": "warehouse_demo",
+  "frames": {
+    "N1_maingate_0000.jpg": {
+      "expected_counts": {
+        "person": 2
+      },
+      "expected_telemetry": true,
+      "note": "two people, night patrol"
+    },
+    "N2_maingate_0002.jpg": {
+      "expected_counts": {
+        "person": 2
+      },
+      "expected_telemetry": true,
+      "note": "same content mirrored"
+    },
+    "N3_maingate_0004.jpg": {
+      "expected_counts": {
+        "person": 2
+      },
+      "expected_telemetry": true,
+      "note": "darkened to 50% brightness"
+    },
+    "D1_parkingarea_1400.jpg": {
+      "expected_counts": {
+        "bus": 1,
+        "person": 4
+      },
+      "expected_telemetry": true,
+      "note": "1 bus; 2 people clear + 2 partially visible at edges"
+    },
+    "D2_loadingbay_1412.jpg": {
+      "expected_counts": {
+        "bus": 1,
+        "person": 4
+      },
+      "expected_telemetry": true,
+      "note": "mirrored"
+    },
+    "D3_restrictedzone_1425.jpg": {
+      "expected_counts": {
+        "person": 2
+      },
+      "expected_telemetry": false,
+      "note": "cropped; telemetry link intentionally lost"
+    },
+    "D4_parkingarea_1432.jpg": {
+      "expected_counts": {
+        "bus": 1,
+        "person": 4
+      },
+      "expected_telemetry": true,
+      "note": "80% brightness"
+    },
+    "D5_maingate_1440.jpg": {
+      "expected_counts": {
+        "person": 2
+      },
+      "expected_telemetry": true,
+      "note": "contrast adjusted"
+    }
+  },
+  "expected_alert_rules": [
+    "restricted_zone_activity",
+    "potential_loitering",
+    "night_activity",
+    "repeated_vehicle_observation",
+    "low_battery",
+    "unsafe_altitude",
+    "telemetry_loss"
+  ],
+  "notes": "Expected rules follow from the scenario design (see docs/technical_report.pdf); this file is used ONLY by evaluation, never by the pipeline."
+}

@@ -1,14 +1,37 @@
+
+# Environment and secrets
 .env
-__pycache__/
-*.pyc
-.pytest_cache/
+.env.*
+!.env.example
+
+# Python environments
 .venv/
-venv/
-data/aerosentinel.db
-data/chroma/
-data/evidence/*
-data/images/*
-data/logs/*
-!data/**/.gitkeep
-*.egg-info/
+**/.venv/
+__pycache__/
+*.py[cod]
+
+# IDE
+.idea/
+
+# Testing and cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Streamlit secrets
 .streamlit/secrets.toml
+
+# Generated databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated runtime data
+data/logs/
+data/evidence/
+data/vector_store/
+
+# Ignore large model files by default
+# Explicitly add permitted model files when appropriate
+# models/*.pt
+# models/*.onnx

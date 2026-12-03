@@ -14,6 +14,14 @@
 <img src="https://img.shields.io/badge/ChromaDB-0b1220?style=for-the-badge&logoColor=fbbf24" />
 <img src="https://img.shields.io/badge/tests-95%20passing-0b1220?style=for-the-badge&logoColor=34d399" />
 
+<br/><br/>
+
+<a href="https://aerosentinel-ai-drone.streamlit.app/"><img src="https://img.shields.io/badge/🚀%20Live%20App-Open%20on%20Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Live App on Streamlit" /></a>
+&nbsp;
+<a href="https://www.loom.com/share/6c8ec9d503184444ba285b168524c682"><img src="https://img.shields.io/badge/🎬%20Demo%20Video-Watch%20on%20Loom-625DF5?style=for-the-badge&logo=loom&logoColor=white" alt="Demo Video on Loom" /></a>
+
+<br/><br/>
+
 <img src="screenshots/overview1.png" width="100%" alt="Operations overview" />
 
 </div>
@@ -131,7 +139,7 @@ dashboard/   app.py · theme.py · views/ (7 pages)
 tests/  docs/ (report, architecture, demo script)  data/  models/  screenshots/
 ```
 
-Full details: [`docs/technical_report.pdf`](docs/technical_report.pdf) · [`docs/architecture.png`](docs/architecture.png) · [`docs/demo_script.md`](docs/demo_script.md)
+Full details: [`docs/technical_report.pdf`](docs/technical_report.pdf) · [`docs/architecture.png`](docs/architecture.png) · 
 
 ## 🤖 AI-assisted development
 
@@ -142,5 +150,15 @@ Designed and built with Claude (Anthropic) as an AI pair-programmer, guided by t
 **Shabreen Taj** · AI/ML developer and B.Tech CSE student
 
 [![GitHub](https://img.shields.io/badge/GitHub-taj--shabreen-0b1220?style=for-the-badge&logo=github)](https://github.com/taj-shabreen) [![Portfolio](https://img.shields.io/badge/Portfolio-pshabreentaj.com-0b1220?style=for-the-badge)](https://pshabreentaj.com) [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0b1220?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/shabreen-taj77)
+
+## 🔗 Links
+
+<div align="center">
+
+<a href="https://aerosentinel-ai-drone.streamlit.app/"><img src="https://img.shields.io/badge/🚀%20Try%20the%20Live%20App-aerosentinel--ai--drone.streamlit.app-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Live App on Streamlit" /></a>
+
+<a href="https://www.loom.com/share/6c8ec9d503184444ba285b168524c682"><img src="https://img.shields.io/badge/🎬%20Watch%20the%20Demo-Loom%20Walkthrough-625DF5?style=for-the-badge&logo=loom&logoColor=white" alt="Demo Video on Loom" /></a>
+
+</div>
 
 <div align="center">If this helped, a ⭐ is appreciated.</div>

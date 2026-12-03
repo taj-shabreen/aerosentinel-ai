@@ -1,105 +1,146 @@
-# AeroSentinel AI - Intelligent Drone Security Analyst
+<div align="center">
 
-Image-based prototype of a drone security analyst for a monitored warehouse site (FlytBase AI Engineer assignment).
-Every uploaded image is one **simulated drone camera frame** with a frame ID, timestamp, drone ID, camera zone and telemetry.
-There is no live drone integration and no video processing.
+# 🛰️ AeroSentinel AI
+### Intelligent Drone Security Analyst
 
-![architecture](docs/architecture.png)
+**YOLO sees. Gemini explains. Rules decide. You verify.**
 
-**Division of labour:** YOLO detects objects - Gemini describes context - Python validates, fuses and applies deterministic
-rules - SQLite is the source of truth - ChromaDB helps semantic recall - the agent reads data through read-only tools.
+<img src="https://img.shields.io/badge/Python-3.10%2B-0b1220?style=for-the-badge&logo=python&logoColor=3776AB" />
+<img src="https://img.shields.io/badge/YOLOv8-Ultralytics-0b1220?style=for-the-badge&logoColor=22d3ee" />
+<img src="https://img.shields.io/badge/Gemini-Vision-0b1220?style=for-the-badge&logo=googlegemini&logoColor=8E75B2" />
+<img src="https://img.shields.io/badge/LangChain-Agent-0b1220?style=for-the-badge&logo=langchain&logoColor=34d399" />
+<img src="https://img.shields.io/badge/Streamlit-Dashboard-0b1220?style=for-the-badge&logo=streamlit&logoColor=FF4B4B" />
+<img src="https://img.shields.io/badge/SQLite-0b1220?style=for-the-badge&logo=sqlite&logoColor=44a8e0" />
+<img src="https://img.shields.io/badge/ChromaDB-0b1220?style=for-the-badge&logoColor=fbbf24" />
+<img src="https://img.shields.io/badge/tests-95%20passing-0b1220?style=for-the-badge&logoColor=34d399" />
 
-## Status: what is implemented vs not
+<img src="screenshots/overview1.png" width="100%" alt="Operations overview" />
 
-| Area | Status |
+</div>
+
+## 🎯 What is it?
+
+A docked drone patrols a warehouse. Each image it captures is a **frame** with an ID, timestamp, camera zone and telemetry. AeroSentinel detects objects, adds scene context, logs evidence-backed events, raises **deterministic security alerts**, and lets you ask questions in plain English. Every answer cites frame IDs and timestamps.
+
+Built for the FlytBase AI Engineer assignment. **Image-based by design:** no live drone link, no video.
+
+> 🔒 **Advisory only.** The agent's tools are read-only. It recommends human verification; it never controls a drone or contacts anyone.
+
+## 📸 Screenshots
+
+| | |
 |---|---|
-| Ingestion (JPG/JPEG/PNG, size/format/decode checks, unique IDs, SHA-256 de-dup, zones, telemetry) | Implemented, unit-tested |
-| YOLO detection (person, car, truck, bus, bicycle, motorcycle) + annotated images + evidence folder | Implemented, tested with **real YOLOv8n** |
-| Gemini Vision structured JSON analysis (configurable model, retries, missing-key handling) | Implemented; unit-tested with stubs. **Not run against the live API in the build environment (no network to Google). Test it with your key.** |
-| Event extraction, YOLO-vs-Gemini cross-check | Implemented, tested |
-| Object association | Appearance similarity (colour histogram + shape). Not tracking, not identity |
-| SQLite index + ChromaDB memory | Implemented, tested |
-| 7 deterministic rules, alert dedupe, acknowledge / resolve | Implemented, tested |
-| LangChain agent with 7 tools | Implemented. Tool loop tested with a scripted model; **live Gemini tool calling is untested here** |
-| Offline agent fallback (keyword router calling the same tools) | Implemented and clearly labelled in the UI; not an LLM |
-| Streamlit dashboard (7 pages), CSV + PDF reports | Implemented; every page tested with Streamlit `AppTest` (not visually inspected in a browser) |
-| LangGraph orchestration | **Not used** (a bounded LangChain tool loop is used instead) |
-| Video, live drone link, real tracking, authentication, multi-site | Not implemented (see Limitations) |
+| <img src="screenshots/overview1.png" /> **Overview:** KPIs and activity timeline | <img src="screenshots/overview2.png" /> **Overview:** highest-priority open alerts |
+| <img src="screenshots/overview3.png" /> **Overview:** recent security events | <img src="screenshots/image_analysis1.png" /> **Image Analysis:** original vs YOLO-annotated |
+| <img src="screenshots/image_analysis2.png" /> **Image Analysis:** detections with confidence | <img src="screenshots/event_intelligence1.png" /> **Event Intelligence:** date, time, object, zone filters |
+| <img src="screenshots/event_intelligence2.png" /> **Event Intelligence:** evidence image and association | <img src="screenshots/security_alerts1.png" /> **Security Alerts:** severity, rule explanation, evidence |
+| <img src="screenshots/ai_assistant1.png" /> **AI Assistant:** answers cite frame IDs | <img src="screenshots/telemetry_monitor1.png" /> **Telemetry Monitor:** battery, altitude, status |
+| <img src="screenshots/telemetry_monitor2.png" /> **Telemetry Monitor:** thresholds and flight path | <img src="screenshots/reports1.png" /> **Reports:** summary and charts |
+| <img src="screenshots/reports2.png" /> **Reports:** alert statistics, CSV and PDF export | |
 
-## Quick start
+## ✨ Features
 
-Requires Python 3.10+ (developed on 3.12). Disk: PyTorch is large (about 1-5 GB depending on your platform).
+| | Feature | Details |
+|---|---|---|
+| 🖼️ | **Safe ingestion** | JPG/JPEG/PNG; format, size and decode checks; SHA-256 de-duplication; unique frame IDs; 4 camera zones |
+| 🎯 | **YOLO detection** | person, car, truck, bus, bicycle, motorcycle with boxes and confidence; low-confidence flagged |
+| 🧠 | **Gemini scene analysis** | Structured JSON: description, objects, activities, concerns, uncertainties. Never sees YOLO output, so disagreements are visible |
+| 📦 | **Evidence package** | Original, annotated image, `detections.json`, `description.json` per frame |
+| 🗂️ | **Frame-by-frame index** | SQLite: frames, telemetry, detections, events, alerts, associations. Search by ID, time, object, zone, type |
+| 🧬 | **Semantic memory** | ChromaDB recall; hits are re-read from SQLite (never the sole source of truth) |
+| 🚨 | **7 deterministic rules** | Restricted zone, loitering, repeated vehicle, night activity, low battery, unsafe altitude, telemetry loss |
+| ✅ | **Alert lifecycle** | De-duplicated; acknowledge, resolve, re-open; resolved alerts are never silently re-opened |
+| 🤖 | **Tool-calling agent** | 7 read-only LangChain tools; offline keyword-router fallback (labelled in the UI) |
+| 📊 | **Reports** | Session summary, CSV exports, PDF report |
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+  U[Frames + time, zone, telemetry] --> I[Ingestion]
+  I --> Y[YOLO: what and where]
+  I --> G[Gemini: context]
+  Y --> F[Python fusion]
+  G --> F
+  F --> DB[(SQLite: truth)]
+  F --> V[(ChromaDB)]
+  F --> E[Evidence files]
+  DB --> R[Rule engine → alerts]
+  DB --> T[Read-only tools] --> A[LangChain agent]
+  V --> T
+  R --> UI[Streamlit]
+  A --> UI
+```
+
+| Component | Does | Never does |
+|---|---|---|
+| YOLO | class, box, confidence | interpret the scene |
+| Gemini | describe context, flag uncertainty | create object events |
+| Python | validate, cross-check, apply rules | trust a model blindly |
+| Agent | read stored records, cite evidence | act in the real world |
+
+**Wording rule:** a still image shows *presence*, not entry, exit, intent or identity. Loitering needs ≥3 frames over ≥2 min; "repeated vehicle" is worded as appearance similarity, not identity.
+
+## 🚀 Quick start
+
+Python 3.10+. PyTorch is large (about 1–5 GB).
 
 ```bash
-unzip aerosentinel.zip && cd aerosentinel
-python -m venv .venv
-source .venv/bin/activate            # Windows: .venv\Scripts\activate
+git clone <your-repo-url> && cd aerosentinel
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env                 # Windows: copy .env.example .env  (then add GEMINI_API_KEY)
-python main.py demo --fresh          # builds + processes the sample scenario (real YOLO)
-streamlit run dashboard/app.py       # open http://localhost:8501
+cp .env.example .env                                # add GEMINI_API_KEY (Windows: copy)
+python main.py demo --fresh                         # process the sample scenario (real YOLO)
+streamlit run dashboard/app.py                      # http://localhost:8501
 ```
 
-`models/yolov8n.pt` is bundled; if it is missing, Ultralytics downloads it on first use (needs internet).
-Without `GEMINI_API_KEY` everything runs except Gemini scene descriptions and LLM-based agent answers; the UI says so.
+No key? Everything runs except Gemini descriptions and LLM answers; the UI says so. Use **Image Analysis → Upload & process** for your own frames.
 
-### Commands
 | Command | Purpose |
 |---|---|
-| `python main.py demo [--fresh]` | Build sample scenario, ingest, process, run rules, print evaluation vs. separate ground truth |
 | `python main.py ask "Show all truck observations"` | Ask the agent from the CLI |
-| `python main.py summary [--date 2026-12-02]` | JSON session summary |
-| `python main.py info` | Show configuration status (never prints the key) |
-| `python main.py reset` | Wipe DB, evidence, vector store |
-| `streamlit run dashboard/app.py` | Dashboard |
-| `pytest -q` | All tests (about 95; dashboard tests take about a minute; `pytest -m "not yolo"` skips the real-YOLO test) |
+| `python main.py summary` | JSON session summary |
+| `python main.py reset` | Wipe DB, evidence, vectors |
+| `pytest -q` | Full suite (~95 tests, 1–2 min) |
 
-### Configuration (`.env`, never committed)
-`GEMINI_API_KEY`, `GEMINI_VISION_MODEL`, `GEMINI_AGENT_MODEL`, `YOLO_WEIGHTS`, `YOLO_CONF`, `EMBEDDING_BACKEND` (`hash` offline default or
-`chroma_default`, which downloads a MiniLM model), `AEROSENTINEL_DATA_DIR`. Rule thresholds are fields of `config.Settings`.
-Gemini model names change over time: if the default is rejected, set another vision-capable model in `.env`.
+Config lives in `.env` (never committed): `GEMINI_API_KEY`, `GEMINI_VISION_MODEL`, `GEMINI_AGENT_MODEL`, `YOLO_WEIGHTS`, `EMBEDDING_BACKEND`. Rule thresholds are fields of `config.Settings`.
 
-## The sample scenario
-`python main.py demo` creates 8 frames across Main Gate, Parking Area, Loading Bay and Restricted Zone (night patrol 00:00-00:04 and
-day patrol 14:00-14:40), plus 81 simulated telemetry samples with an altitude spike, a 7-minute link loss and a draining battery.
-**Honest caveat:** the images are derived (flip / brightness / crop / contrast) from two generic Ultralytics sample photos
-(`data/sample_sources/`), not from aerial warehouse footage. They exercise the pipeline on real pixels; they are not a benchmark.
-Ground-truth labels are in `data/scenarios/warehouse_demo_ground_truth.json`, read only by `src/utils/evaluation.py`.
-Replace the frames with your own images (upload them on the Image Analysis page) for a meaningful demonstration.
+## 🧪 Testing
 
-## Project layout
-```
+~95 pytest tests: ingestion, vision, events, rules, indexing, memory, agent tools, pipeline and every dashboard page (Streamlit `AppTest`), including **real YOLO inference**. Ground-truth labels live in a separate file and are read only by `src/utils/evaluation.py`; a test enforces the pipeline never reads them. Results: `docs/test_results.txt`.
+
+## ⚠️ Honest status
+
+| ✅ Verified | ⚠️ Know before relying on it |
+|---|---|
+| Ingestion, YOLO, events, 7 rules, alerts, SQLite, ChromaDB, 7 dashboard pages, CSV/PDF | Gemini Vision and Gemini tool-calling need live verification with your key (tests use stubs) |
+| Offline agent answering from the database | Bundled demo frames are derived from two stock photos, not aerial footage |
+| | Association is colour/shape similarity, not tracking or identity |
+| | Counts are per-frame observations, not unique objects |
+| | LangGraph not used; no authentication; YOLOv8n may miss small or dark objects |
+
+Screenshots above come from a run on the author's own aerial warehouse frames.
+
+## 📁 Structure
+
+```text
 config.py  main.py  requirements.txt  .env.example
-src/ingestion/        validation, frame IDs, scenario builder/runner
-src/vision/           YOLO detector + annotation, Gemini provider, models
-src/telemetry/        telemetry model, validation, deterministic simulator
-src/event_processing/ event extraction, appearance association
-src/indexing/         SQLite repository (frames, telemetry, detections, events, alerts, associations)
-src/memory/           ChromaDB semantic memory
-src/alerts/           rule engine, alert manager
-src/agent/            read-only tools, LangChain agent (+ offline fallback)
-src/reports/          summary, CSV, PDF
-src/service.py        orchestration facade
-dashboard/            Streamlit app, custom CSS theme, 7 views
-tests/                pytest suite
-docs/                 architecture, technical report (PDF), demo script, test results
-data/                 images, telemetry, scenarios, evidence, demo frames, sample sources
+src/ingestion · vision · telemetry · event_processing · indexing
+    memory · alerts · agent · reports · utils    service.py
+dashboard/   app.py · theme.py · views/ (7 pages)
+tests/  docs/ (report, architecture, demo script)  data/  models/  screenshots/
 ```
 
-## Design decisions (short)
-* **Separate model responsibilities.** Gemini never sees YOLO output, so the signals are independent and Python can flag disagreements. Gemini cannot create object events.
-* **Conservative language.** A still image shows presence, not entry/exit, intent, identity or repeated visits. Loitering needs >= 3 frames over >= 2 minutes; "repeated vehicle" needs a `possible_match` appearance link across frames >= 5 minutes apart and is worded as similarity.
-* **SQLite is the truth.** Vector hits are re-read from SQLite; structured filters never depend on embeddings.
-* **Rules are code, not prompts.** Deterministic, configurable, deduplicated by a stable key; resolved alerts are never re-opened by the engine.
-* **Advisory only.** Tools are read-only; alerts carry a recommended human verification action.
-* **Graceful degradation.** Bad files, missing key, API errors, low-confidence detections and missing telemetry are handled and surfaced, not hidden.
+Full details: [`docs/technical_report.pdf`](docs/technical_report.pdf) · [`docs/architecture.png`](docs/architecture.png) · [`docs/demo_script.md`](docs/demo_script.md)
 
-## Limitations
-Demo data is not real aerial imagery; Gemini and LangChain-Gemini paths need live verification with your key; appearance association is crude
-(colour/shape) and cannot distinguish similar vehicles; counts are per-frame observations, not unique objects; YOLOv8n is a small general model
-and may miss small or dark objects; the hash embedding is lexical, not deeply semantic; no authentication, no multi-user concurrency control.
+## 🤖 AI-assisted development
 
-## Submission checklist (from the assignment)
-Private GitHub repo + add `assignments@flytbase.com`; README (this file); design artifacts (`docs/architecture.*`); testing docs
-(`docs/test_results.txt`, report); PDF report (`docs/technical_report.pdf`); screen recordings **with voiceover** (follow `docs/demo_script.md`).
-Record the demo yourself with your own Gemini key, and edit the report's AI-assistance paragraph to match how you actually worked.
+Designed and built with Claude (Anthropic) as an AI pair-programmer, guided by the author's brief; the code, tests and report were AI-generated and then run, verified and reviewed. Runtime AI: YOLOv8n and, with a key, Gemini. Rules and alert logic are deterministic Python.
+
+## 👩‍💻 Developer
+
+**Shabreen Taj** · AI/ML developer and B.Tech CSE student
+
+[![GitHub](https://img.shields.io/badge/GitHub-taj--shabreen-0b1220?style=for-the-badge&logo=github)](https://github.com/taj-shabreen) [![Portfolio](https://img.shields.io/badge/Portfolio-pshabreentaj.com-0b1220?style=for-the-badge)](https://pshabreentaj.com) [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0b1220?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/shabreen-taj77)
+
+<div align="center">If this helped, a ⭐ is appreciated.</div>
